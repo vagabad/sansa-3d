@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# 가짜 codex CLI. FAKE_CODEX_MODE: ok(기본) | fail | hang
+mode="${FAKE_CODEX_MODE:-ok}"
+echo "codex $*" >> "${FAKE_CALL_LOG:-/dev/null}"
+case "$mode" in
+  fail) echo boom >&2; exit 3;;
+  hang) sleep 600;;
+  *) prompt="${@: -1}"; echo "응답:$(printf '%s' "$prompt" | tail -n 1)";;
+esac
