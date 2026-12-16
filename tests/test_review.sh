@@ -11,4 +11,6 @@ f=0
   check skip_failed_source "head -1 $T/t1/review.codex-by-gemini.md | grep -q '^건너뜀:'" ) || f=1
 ( setup; bash scripts/review.sh t1; rc=$?
   check no_outputs "[ $rc = 2 ]" ) || f=1
+( setup; bash scripts/conduct.sh t1; export FAKE_CODEX_MODE=fail FAKE_GEMINI_MODE=fail; bash scripts/review.sh t1; rc=$?
+  check all_reviews_fail "[ $rc = 1 ]" ) || f=1
 exit $f
